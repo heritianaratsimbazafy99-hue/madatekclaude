@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MadaTEK — Votre Partenaire Digital 100% Malagasy</title>
+  <meta name="description" content="MadaTEK, filiale du Groupe TRIO, est votre partenaire BPO 100% malagasy. Externalisation, relation client, back-office, design créatif et génération de leads.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:       '#1E40AF',
+            'primary-dk':  '#1E3A8A',
+            'primary-lt':  '#3B82F6',
+            navy:          '#0D1B3E',
+            accent:        '#EA580C',
+            'accent-lt':   '#F97316',
+            surface:       '#F8FAFC',
+            'surface-blue':'#EFF6FF',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body:    ['Open Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html  { scroll-behavior: smooth; }
+    body  { font-family: 'Open Sans', sans-serif; overflow-x: hidden; color: #1E293B; }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Poppins', sans-serif; }
+
+    /* ── Scrollbar ─────────────────────────────────── */
+    ::-webkit-scrollbar       { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #1E40AF; border-radius: 3px; }
+
+    /* ── Progress bar ──────────────────────────────── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #3B82F6, #EA580C);
+      z-index: 9999; transform-origin: left; transform: scaleX(0);
+      transition: transform 0.1s linear;
+    }
+
+    /* ── Navbar ────────────────────────────────────── */
+    #navbar { transition: all 0.35s cubic-bezier(.4,0,.2,1); }
+    #navbar.scrolled {
+      background: rgba(13,27,62,0.96) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 40px rgba(0,0,0,.35);
+    }
+
+    /* ── Hero ──────────────────────────────────────── */
+    .hero-section {
+      background: linear-gradient(135deg, #0D1B3E 0%, #1E3A8A 45%, #1E40AF 75%, #1565C0 100%);
+      min-height: 100vh; position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .hero-mesh {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 50%, rgba(59,130,246,.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 20%, rgba(99,102,241,.25) 0%, transparent 45%),
+        radial-gradient(ellipse at 65% 85%, rgba(234,88,12,.18) 0%, transparent 40%);
+      animation: meshPulse 9s ease-in-out infinite alternate;
+    }
+    @keyframes meshPulse {
+      0%   { transform: scale(1)   translate(0,0); }
+      100% { transform: scale(1.1) translate(-2%,-2%); }
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(70px); opacity: .18;
+      animation: orbFloat 7s ease-in-out infinite;
+    }
+    .orb-1 { width:420px;height:420px;background:#3B82F6;top:-120px;left:-120px;animation-duration:8s; }
+    .orb-2 { width:320px;height:320px;background:#EA580C;bottom:40px;right:-60px;animation-duration:10s;animation-delay:-4s; }
+    .orb-3 { width:220px;height:220px;background:#8B5CF6;top:35%;left:58%;animation-duration:6s;animation-delay:-2s; }
+    @keyframes orbFloat {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%     { transform: translateY(-32px) scale(1.06); }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: rgba(255,255,255,.65);
+      animation: pFloat linear infinite;
+    }
+    @keyframes pFloat {
+      0%   { transform: translateY(0) rotate(0deg);    opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: .4; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Hero entrance animations */
+    .h-badge    { animation: fadeDown .8s ease .2s both; }
+    .h-title    { animation: fadeUp   .9s ease .4s both; }
+    .h-sub      { animation: fadeUp   .9s ease .6s both; }
+    .h-ctas     { animation: fadeUp   .9s ease .8s both; }
+    .h-stats    { animation: fadeUp   .9s ease 1s  both; }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:none} }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(32px)}  to{opacity:1;transform:none} }
+
+    .scroll-hint { animation: bounce 2.2s ease-in-out infinite; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); opacity:.6; }
+      50%     { transform: translateY(8px); opacity:1; }
+    }
+
+    /* ── Buttons ────────────────────────────────────── */
+    .btn-primary {
+      display:inline-flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg,#EA580C,#F97316);
+      color:#fff; padding:14px 32px; border-radius:12px;
+      font-weight:600; font-family:'Poppins',sans-serif;
+      transition: all .3s ease; position:relative; overflow:hidden;
+      cursor:pointer; border:none; text-decoration:none;
+    }
+    .btn-primary::before {
+      content:''; position:absolute; inset:0;
+      background:rgba(255,255,255,.15);
+      transform:translateX(-100%); transition:transform .3s ease;
+    }
+    .btn-primary:hover::before { transform:translateX(0); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(234,88,12,.42); }
+
+    .btn-outline {
+      display:inline-flex; align-items:center; justify-content:center;
+      background:transparent; color:#fff; padding:14px 32px; border-radius:12px;
+      font-weight:600; font-family:'Poppins',sans-serif;
+      border:2px solid rgba(255,255,255,.4);
+      transition:all .3s ease; cursor:pointer; text-decoration:none;
+    }
+    .btn-outline:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.8); transform:translateY(-2px); }
+
+    .btn-blue {
+      display:inline-flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,#1E40AF,#3B82F6);
+      color:#fff; padding:14px 32px; border-radius:12px;
+      font-weight:600; font-family:'Poppins',sans-serif;
+      transition:all .3s ease; cursor:pointer; border:none; text-decoration:none;
+    }
+    .btn-blue:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(30,64,175,.42); }
+
+    /* ── Gradient text ─────────────────────────────── */
+    .g-text {
+      background:linear-gradient(135deg,#1E40AF,#3B82F6,#EA580C);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .g-text-white {
+      background:linear-gradient(135deg,#93C5FD,#BFDBFE);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+
+    /* ── Section tag ───────────────────────────────── */
+    .stag {
+      display:inline-block; padding:4px 16px;
+      background:#EFF6FF; color:#1E40AF;
+      border-radius:100px; font-size:13px; font-weight:600;
+      letter-spacing:.06em; text-transform:uppercase; margin-bottom:12px;
+    }
+    .stag-dark { background:rgba(59,130,246,.18); color:#93C5FD; }
+
+    /* ── Stat card ─────────────────────────────────── */
+    .stat-card { transition:transform .3s ease,box-shadow .3s ease; }
+    .stat-card:hover { transform:translateY(-5px); box-shadow:0 20px 40px rgba(30,64,175,.18); }
+
+    /* ── Why card ──────────────────────────────────── */
+    .why-card { transition:all .35s ease; border-radius:20px; }
+    .why-card:hover { background:#fff; box-shadow:0 20px 44px rgba(30,64,175,.1); transform:translateY(-5px); }
+
+    /* ── Service card ──────────────────────────────── */
+    .svc-card {
+      position:relative; overflow:hidden;
+      transition:all .4s cubic-bezier(.16,1,.3,1);
+      cursor:pointer;
+    }
+    .svc-card:hover { transform:translateY(-8px); box-shadow:0 28px 56px rgba(30,64,175,.18); }
+    .svc-icon { transition:transform .4s cubic-bezier(.16,1,.3,1); }
+    .svc-card:hover .svc-icon { transform:scale(1.12) rotate(-6deg); }
+    .svc-card::after {
+      content:''; position:absolute; inset:0; border-radius:inherit;
+      background:linear-gradient(135deg,rgba(59,130,246,0),rgba(59,130,246,0));
+      border:1px solid transparent;
+      transition:border-color .4s ease; pointer-events:none;
+    }
+    .svc-card:hover::after { border-color:rgba(59,130,246,.35); }
+
+    /* ── Bento grid ────────────────────────────────── */
+    .bento {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+    .b-wide { grid-column:span 2; }
+    .b-tall { grid-row:span 2; }
+    @media(max-width:767px) {
+      .bento { grid-template-columns:1fr; }
+      .b-wide,.b-tall { grid-column:span 1; grid-row:span 1; }
+    }
+    @media(min-width:768px) and (max-width:1023px) {
+      .bento { grid-template-columns:repeat(2,1fr); }
+      .b-wide { grid-column:span 2; }
+    }
+
+    /* ── Timeline ──────────────────────────────────── */
+    .tl-item { position:relative; padding-left:56px; padding-bottom:28px; }
+    .tl-item::before {
+      content:''; position:absolute; left:19px; top:44px; bottom:0;
+      width:2px; background:linear-gradient(180deg,#3B82F6,transparent);
+    }
+    .tl-item:last-child::before { display:none; }
+    .tl-item:last-child { padding-bottom:0; }
+
+    /* ── Job card ──────────────────────────────────── */
+    .job-card {
+      transition:all .3s ease; cursor:pointer;
+    }
+    .job-card:hover { transform:translateX(6px); border-color:#3B82F6; box-shadow:0 8px 28px rgba(30,64,175,.12); }
+
+    /* ── Form ──────────────────────────────────────── */
+    .f-input {
+      width:100%; padding:14px 16px;
+      border:2px solid #E2E8F0; border-radius:10px;
+      font-family:'Open Sans',sans-serif; font-size:15px;
+      color:#1E293B; background:#fff;
+      transition:all .2s ease; outline:none;
+    }
+    .f-input:focus { border-color:#3B82F6; box-shadow:0 0 0 4px rgba(59,130,246,.12); }
+    .f-input::placeholder { color:#94A3B8; }
+    .f-label {
+      display:block; font-size:14px; font-weight:600;
+      color:#1E293B; margin-bottom:6px; font-family:'Poppins',sans-serif;
+    }
+
+    /* ── Offer section ─────────────────────────────── */
+    .offer-section {
+      background:linear-gradient(135deg,#EA580C,#F97316,#FB923C);
+      position:relative; overflow:hidden;
+    }
+    .offer-section::before {
+      content:''; position:absolute;
+      width:700px;height:700px;
+      background:rgba(255,255,255,.05);
+      border-radius:50%;
+      top:-350px; right:-200px;
+    }
+    .offer-section::after {
+      content:''; position:absolute;
+      width:400px;height:400px;
+      background:rgba(255,255,255,.04);
+      border-radius:50%;
+      bottom:-200px; left:-100px;
+    }
+
+    /* ── Partner card ──────────────────────────────── */
+    .partner-card { transition:all .3s ease; }
+    .partner-card:hover { transform:translateY(-4px); box-shadow:0 20px 44px rgba(30,64,175,.12); }
+
+    /* ── Footer ────────────────────────────────────── */
+    .f-link { color:#94A3B8; transition:color .2s ease; text-decoration:none; display:block; padding:2px 0; }
+    .f-link:hover { color:#60A5FA; }
+
+    /* ── Hamburger ─────────────────────────────────── */
+    .ham span {
+      display:block; width:24px; height:2px;
+      background:#fff; transition:all .3s ease; margin:5px 0;
+    }
+    .ham.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .ham.open span:nth-child(2) { opacity:0; }
+    .ham.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile menu ───────────────────────────────── */
+    #mob-menu { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+    #mob-menu.open { max-height:420px; }
+
+    /* ── Back-to-top ───────────────────────────────── */
+    #btt {
+      position:fixed; bottom:24px; right:24px;
+      width:48px; height:48px;
+      background:linear-gradient(135deg,#1E40AF,#3B82F6);
+      border-radius:14px; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 8px 24px rgba(30,64,175,.35);
+      cursor:pointer; border:none; z-index:40;
+      opacity:0; transform:translateY(16px);
+      transition:all .3s ease;
+    }
+    #btt.show { opacity:1; transform:translateY(0); }
+    #btt:hover { transform:translateY(-3px); box-shadow:0 14px 32px rgba(30,64,175,.5); }
+
+    /* ── Reduced motion ────────────────────────────── */
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+      }
+      html { scroll-behavior:auto; }
+    }
+  </style>
+</head>
+
+<body class="bg-white">
+
+  <!-- Progress bar -->
+  <div id="progress-bar" role="progressbar" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed w-full z-50 py-4 px-6" aria-label="Navigation principale">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5" aria-label="MadaTEK accueil">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-accent-lt flex items-center justify-center flex-shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="text-white font-heading font-bold text-xl leading-none">Mada<span class="text-accent-lt">TEK</span></span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#pourquoi" class="text-white/80 hover:text-white font-body text-sm font-medium transition-colors duration-200">Pourquoi nous ?</a>
+        <a href="#services" class="text-white/80 hover:text-white font-body text-sm font-medium transition-colors duration-200">Services</a>
+        <a href="#infra" class="text-white/80 hover:text-white font-body text-sm font-medium transition-colors duration-200">Infrastructure</a>
+        <a href="#emplois" class="text-white/80 hover:text-white font-body text-sm font-medium transition-colors duration-200">Emplois</a>
+        <a href="#contact" class="btn-primary text-sm !py-2.5 !px-5">Nous contacter</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button id="ham-btn" class="md:hidden ham p-2" aria-expanded="false" aria-controls="mob-menu" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mob-menu" aria-hidden="true">
+      <div class="max-w-7xl mx-auto px-2 pt-3 pb-4 space-y-1">
+        <a href="#pourquoi" class="block px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 rounded-xl text-sm font-medium transition-all">Pourquoi nous ?</a>
+        <a href="#services"  class="block px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 rounded-xl text-sm font-medium transition-all">Services</a>
+        <a href="#infra"     class="block px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 rounded-xl text-sm font-medium transition-all">Infrastructure</a>
+        <a href="#emplois"   class="block px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 rounded-xl text-sm font-medium transition-all">Emplois</a>
+        <a href="#contact"   class="block mx-4 mt-3 text-center btn-primary text-sm !py-3">Nous contacter</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════ -->
+  <section class="hero-section" id="hero" aria-label="Section principale">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="orb orb-3" aria-hidden="true"></div>
+    <div id="particles" class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 pt-32 pb-24">
+      <div class="max-w-4xl mx-auto text-center">
+
+        <!-- Badge -->
+        <div class="h-badge mb-8 inline-flex items-center gap-2 px-4 py-1.5 bg-blue-500/20 border border-blue-400/30 rounded-full text-blue-200 text-sm font-medium backdrop-blur-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          Filiale du Groupe TRIO &bull; Fondé en 2023
+        </div>
+
+        <!-- Title -->
+        <h1 class="h-title text-5xl md:text-6xl lg:text-7xl font-heading font-black text-white leading-[1.1] mb-6">
+          Votre Partenaire<br>
+          <span class="g-text-white">Digital 100%</span><br>
+          Malagasy
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="h-sub text-lg md:text-xl text-blue-100/75 max-w-2xl mx-auto mb-10 font-body leading-relaxed">
+          Solutions BPO sur-mesure — relation client, back-office, design et bien plus —
+          avec <strong class="text-white font-semibold">+20 ans</strong> d'expertise combinée en gestion du capital humain.
+        </p>
+
+        <!-- CTAs -->
+        <div class="h-ctas flex flex-col sm:flex-row gap-4 justify-center mb-16">
+          <a href="#services" class="btn-primary text-base">
+            Découvrir nos services
+            <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#contact" class="btn-outline text-base">Nous contacter</a>
+        </div>
+
+        <!-- Mini stats -->
+        <div class="h-stats grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+            <div class="text-3xl font-heading font-black text-white">180</div>
+            <div class="text-xs text-blue-200 mt-1 font-body">Postes max</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+            <div class="text-3xl font-heading font-black text-white">20+</div>
+            <div class="text-xs text-blue-200 mt-1 font-body">Ans d'expertise</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+            <div class="text-3xl font-heading font-black text-white">90%</div>
+            <div class="text-xs text-blue-200 mt-1 font-body">Satisfaction</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+            <div class="text-3xl font-heading font-black text-white">8</div>
+            <div class="text-xs text-blue-200 mt-1 font-body">Domaines</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-hint" aria-hidden="true">
+      <div class="flex flex-col items-center gap-1.5 text-white/40">
+        <span class="text-xs font-body tracking-widest uppercase">Défiler</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       GROUPE TRIO
+  ═══════════════════════════════════════════════ -->
+  <section class="py-16 bg-surface-blue" aria-label="Groupe TRIO">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="text-center text-slate-400 text-xs font-body font-semibold uppercase tracking-widest mb-10" data-aos="fade-up">
+        Une synergie issue du Groupe TRIO
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-5 justify-center items-stretch max-w-2xl mx-auto">
+        <!-- MADAJOB -->
+        <div class="partner-card flex-1 bg-white rounded-2xl p-8 text-center shadow-sm border border-blue-100" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-14 h-14 mx-auto mb-4 bg-gradient-to-br from-primary to-primary-lt rounded-2xl flex items-center justify-center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-navy mb-1">MADAJOB</h3>
+          <p class="text-slate-400 text-sm font-body">Leader malgache du recrutement</p>
+        </div>
+
+        <!-- Plus -->
+        <div class="flex items-center justify-center">
+          <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center shadow-lg" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+        </div>
+
+        <!-- SMILEBOX -->
+        <div class="partner-card flex-1 bg-white rounded-2xl p-8 text-center shadow-sm border border-orange-100" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-14 h-14 mx-auto mb-4 bg-gradient-to-br from-accent to-accent-lt rounded-2xl flex items-center justify-center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-navy mb-1">SMILEBOX</h3>
+          <p class="text-slate-400 text-sm font-body">Pionnier en formation soft skills</p>
+        </div>
+      </div>
+
+      <p class="text-center text-slate-400 text-sm font-body mt-8 max-w-lg mx-auto" data-aos="fade-up" data-aos-delay="300">
+        Ensemble, ils forment une <strong class="text-slate-600">synergie d'expertise</strong> pour une solution complète de gestion de la relation client.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       POURQUOI NOUS
+  ═══════════════════════════════════════════════ -->
+  <section id="pourquoi" class="py-24 bg-white" aria-labelledby="pourquoi-title">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16">
+        <span class="stag" data-aos="fade-up">Pourquoi MadaTEK ?</span>
+        <h2 id="pourquoi-title" class="text-4xl md:text-5xl font-heading font-bold text-navy mt-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+          Une expertise unique au<br>service de votre <span class="g-text">croissance</span>
+        </h2>
+        <p class="text-slate-500 max-w-2xl mx-auto font-body text-lg leading-relaxed" data-aos="fade-up" data-aos-delay="150">
+          Nous combinons l'excellence humaine et la technologie pour vous offrir des services BPO de qualité à des tarifs compétitifs malgaches.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- 1 -->
+        <div class="why-card p-8 bg-surface border border-slate-100" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-navy mb-3">Réduction des coûts</h3>
+          <p class="text-slate-500 font-body text-sm leading-relaxed">Externalisez vos processus et réduisez significativement vos coûts opérationnels par rapport à une embauche interne.</p>
+        </div>
+
+        <!-- 2 -->
+        <div class="why-card p-8 bg-surface border border-slate-100" data-aos="fade-up" data-aos-delay="60">
+          <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-navy mb-3">Flexibilité totale</h3>
+          <p class="text-slate-500 font-body text-sm leading-relaxed">Des solutions adaptées aux startups comme aux grandes entreprises, avec une montée en charge rapide selon vos besoins.</p>
+        </div>
+
+        <!-- 3 -->
+        <div class="why-card p-8 bg-surface border border-slate-100" data-aos="fade-up" data-aos-delay="120">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-navy mb-3">Qualité garantie</h3>
+          <p class="text-slate-500 font-body text-sm leading-relaxed">Un taux de satisfaction supérieur à 90% sur le support chat, avec des programmes de formation personnalisés.</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="why-card p-8 bg-surface border border-slate-100" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-navy mb-3">Approche humaine</h3>
+          <p class="text-slate-500 font-body text-sm leading-relaxed">Des équipes permanentes avec managers de liaison dédiés pour assurer la continuité et la qualité du service client.</p>
+        </div>
+
+        <!-- 5 -->
+        <div class="why-card p-8 bg-surface border border-slate-100" data-aos="fade-up" data-aos-delay="60">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-navy mb-3">Infrastructure moderne</h3>
+          <p class="text-slate-500 font-body text-sm leading-relaxed">Double connectivité, alimentation secourue, vidéosurveillance et pare-feu applicatif de couche 7 pour la sécurité de vos données.</p>
+        </div>
+
+        <!-- 6 -->
+        <div class="why-card p-8 bg-surface border border-slate-100" data-aos="fade-up" data-aos-delay="120">
+          <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-navy mb-3">Bien-être des équipes</h3>
+          <p class="text-slate-500 font-body text-sm leading-relaxed">CDI, cantine, transport, couverture médicale — notre investissement dans nos équipes se reflète directement dans la qualité du service.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SERVICES — Bento Grid
+  ═══════════════════════════════════════════════ -->
+  <section id="services" class="py-24 bg-navy" aria-labelledby="services-title">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16">
+        <span class="stag stag-dark" data-aos="fade-up">Nos Services</span>
+        <h2 id="services-title" class="text-4xl md:text-5xl font-heading font-bold text-white mt-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+          Des solutions <span class="g-text-white">360°</span><br>pour votre entreprise
+        </h2>
+        <p class="text-slate-400 max-w-2xl mx-auto font-body text-lg" data-aos="fade-up" data-aos-delay="150">
+          De la relation client au design créatif, en passant par le back-office et la génération de leads.
+        </p>
+      </div>
+
+      <div class="bento" data-aos="fade-up" data-aos-delay="200">
+
+        <!-- LARGE — Relation client -->
+        <div class="b-wide svc-card bg-gradient-to-br from-primary to-primary-lt rounded-3xl p-8 min-h-[240px]">
+          <div class="absolute top-0 right-0 w-52 h-52 bg-white/5 rounded-full -translate-y-1/4 translate-x-1/4 pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 w-36 h-36 bg-white/5 rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
+          <div class="relative">
+            <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-6 svc-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 class="font-heading font-bold text-2xl text-white mb-3">Relation Client &amp; Prospection</h3>
+            <p class="text-blue-100/80 font-body text-sm leading-relaxed mb-6 max-w-md">
+              Email, appels entrants/sortants, chat proactif, réseaux sociaux. Une présence omnicanale avec un taux de satisfaction supérieur à 90%.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-white/15 rounded-full text-xs text-white font-body">Inbound / Outbound</span>
+              <span class="px-3 py-1 bg-white/15 rounded-full text-xs text-white font-body">Chat Support</span>
+              <span class="px-3 py-1 bg-white/15 rounded-full text-xs text-white font-body">Email</span>
+              <span class="px-3 py-1 bg-white/15 rounded-full text-xs text-white font-body">Social Media</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TALL — Lead Generation -->
+        <div class="b-tall svc-card bg-gradient-to-b from-accent to-accent-lt rounded-3xl p-8">
+          <div class="absolute bottom-0 right-0 w-44 h-44 bg-white/10 rounded-full translate-y-1/3 translate-x-1/3 pointer-events-none"></div>
+          <div class="relative flex flex-col h-full">
+            <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-6 svc-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-white mb-3">Génération de Leads</h3>
+            <p class="text-orange-100/80 font-body text-sm leading-relaxed mb-5">Growth hacking, qualification de fichiers, leads B2B et B2C pour alimenter votre pipeline commercial.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-3 py-1 bg-white/20 rounded-full text-xs text-white font-body">Growth Hacking</span>
+              <span class="px-3 py-1 bg-white/20 rounded-full text-xs text-white font-body">B2B / B2C</span>
+              <span class="px-3 py-1 bg-white/20 rounded-full text-xs text-white font-body">Lead Scraping</span>
+            </div>
+            <div class="mt-auto bg-white/15 rounded-2xl p-4">
+              <div class="text-3xl font-heading font-black text-white mb-1">Lead+</div>
+              <p class="text-orange-100 text-xs font-body">Qualification et enrichissement de fichiers prospects</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Back Office -->
+        <div class="svc-card bg-white/5 border border-white/10 rounded-3xl p-8">
+          <div class="w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-5 svc-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-white mb-3">Back Office</h3>
+          <p class="text-slate-400 font-body text-sm leading-relaxed">Traitement de données, gestion de contenus, descriptions produits, copywriting et optimisation de fichiers.</p>
+        </div>
+
+        <!-- Assistance Admin -->
+        <div class="svc-card bg-white/5 border border-white/10 rounded-3xl p-8">
+          <div class="w-14 h-14 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-5 svc-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-white mb-3">Assistance &amp; Administration</h3>
+          <p class="text-slate-400 font-body text-sm leading-relaxed">Support administratif, commercial et comptable, gestion d'agenda, prise de RDV, community management.</p>
+        </div>
+
+        <!-- Design créatif -->
+        <div class="svc-card bg-white/5 border border-white/10 rounded-3xl p-8">
+          <div class="w-14 h-14 bg-pink-500/20 rounded-2xl flex items-center justify-center mb-5 svc-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F472B6" stroke-width="2" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="#F472B6"/><circle cx="17.5" cy="10.5" r=".5" fill="#F472B6"/><circle cx="8.5" cy="7.5" r=".5" fill="#F472B6"/><circle cx="6.5" cy="12.5" r=".5" fill="#F472B6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-white mb-3">Design &amp; Créatif</h3>
+          <p class="text-slate-400 font-body text-sm leading-relaxed">Design 3D, graphisme, brochures, vectorisation, plans topographiques — une créativité au service de votre image.</p>
+        </div>
+
+        <!-- RH — LARGE -->
+        <div class="b-wide svc-card bg-gradient-to-br from-slate-800 to-slate-900 border border-white/10 rounded-3xl p-8">
+          <span class="absolute top-5 right-5 px-3 py-1 bg-emerald-500/20 border border-emerald-500/30 rounded-full text-xs text-emerald-400 font-body font-semibold">Populaire</span>
+          <div class="flex flex-col md:flex-row gap-8 h-full">
+            <div class="flex-1">
+              <div class="w-14 h-14 bg-emerald-500/20 rounded-2xl flex items-center justify-center mb-5 svc-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 class="font-heading font-bold text-2xl text-white mb-3">Externalisation RH</h3>
+              <p class="text-slate-400 font-body text-sm leading-relaxed">Paie, recrutement, sourcing, accueil et standard téléphonique — laissez-nous prendre en charge vos ressources humaines.</p>
+            </div>
+            <div class="flex-1 grid grid-cols-2 gap-3 content-start">
+              <div class="bg-white/5 rounded-xl p-4"><div class="text-emerald-400 font-heading font-bold">Paie</div><div class="text-slate-500 text-xs font-body mt-1">Gestion complète</div></div>
+              <div class="bg-white/5 rounded-xl p-4"><div class="text-emerald-400 font-heading font-bold">Sourcing</div><div class="text-slate-500 text-xs font-body mt-1">Talents qualifiés</div></div>
+              <div class="bg-white/5 rounded-xl p-4"><div class="text-emerald-400 font-heading font-bold">Recrutement</div><div class="text-slate-500 text-xs font-body mt-1">Profils sur-mesure</div></div>
+              <div class="bg-white/5 rounded-xl p-4"><div class="text-emerald-400 font-heading font-bold">Accueil</div><div class="text-slate-500 text-xs font-body mt-1">Réception & standard</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO & Contenu -->
+        <div class="svc-card bg-white/5 border border-white/10 rounded-3xl p-8">
+          <div class="w-14 h-14 bg-yellow-500/20 rounded-2xl flex items-center justify-center mb-5 svc-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-white mb-3">SEO &amp; Contenu</h3>
+          <p class="text-slate-400 font-body text-sm leading-relaxed">Rédaction d'articles, traitement de données, mise en forme et optimisation de fichiers pour votre visibilité web.</p>
+        </div>
+
+        <!-- Traitement images -->
+        <div class="svc-card bg-white/5 border border-white/10 rounded-3xl p-8">
+          <div class="w-14 h-14 bg-cyan-500/20 rounded-2xl flex items-center justify-center mb-5 svc-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <h3 class="font-heading font-semibold text-xl text-white mb-3">Traitement d'Images</h3>
+          <p class="text-slate-400 font-body text-sm leading-relaxed">Optimisation visuelle, retouche photo, colorisation, conception de pictogrammes et numérisation.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       STATS COUNTER
+  ═══════════════════════════════════════════════ -->
+  <section class="py-20 bg-gradient-to-r from-primary via-primary-lt to-primary" aria-label="Chiffres clés">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+        <div class="text-center stat-card" data-aos="zoom-in" data-aos-delay="0">
+          <div class="text-5xl md:text-6xl font-heading font-black text-white mb-2" aria-label="180 postes">
+            <span class="counter" data-target="180">0</span>
+          </div>
+          <div class="text-blue-200 font-body text-sm font-medium uppercase tracking-widest">Postes disponibles</div>
+        </div>
+
+        <div class="text-center stat-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="text-5xl md:text-6xl font-heading font-black text-white mb-2" aria-label="Plus de 20 ans">
+            <span class="counter" data-target="20">0</span><span class="text-accent-lt">+</span>
+          </div>
+          <div class="text-blue-200 font-body text-sm font-medium uppercase tracking-widest">Ans d'expertise</div>
+        </div>
+
+        <div class="text-center stat-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="text-5xl md:text-6xl font-heading font-black text-white mb-2" aria-label="Plus de 90% satisfaction">
+            <span class="counter" data-target="90">0</span><span class="text-accent-lt">%+</span>
+          </div>
+          <div class="text-blue-200 font-body text-sm font-medium uppercase tracking-widest">Satisfaction client</div>
+        </div>
+
+        <div class="text-center stat-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="text-5xl md:text-6xl font-heading font-black text-white mb-2" aria-label="8 domaines d'expertise">
+            <span class="counter" data-target="8">0</span>
+          </div>
+          <div class="text-blue-200 font-body text-sm font-medium uppercase tracking-widest">Domaines d'expertise</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       INFRASTRUCTURE
+  ═══════════════════════════════════════════════ -->
+  <section id="infra" class="py-24 bg-white" aria-labelledby="infra-title">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Left text -->
+        <div>
+          <span class="stag" data-aos="fade-right">Infrastructure</span>
+          <h2 id="infra-title" class="text-4xl md:text-5xl font-heading font-bold text-navy mt-3 mb-6" data-aos="fade-right" data-aos-delay="80">
+            Un environnement de<br>travail <span class="g-text">premium</span>
+          </h2>
+          <p class="text-slate-500 font-body text-lg mb-10 leading-relaxed" data-aos="fade-right" data-aos-delay="140">
+            Nos bureaux modernes à Antananarivo sont conçus pour maximiser la productivité et garantir la sécurité de vos données.
+          </p>
+
+          <div class="space-y-0">
+
+            <div class="tl-item" data-aos="fade-right" data-aos-delay="80">
+              <div class="absolute left-0 w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <h4 class="font-heading font-semibold text-navy text-lg">180 postes maximum</h4>
+              <p class="text-slate-500 font-body text-sm mt-1">Espaces ouverts, salles de réunion, cafétéria, salle de repos et de formation.</p>
+            </div>
+
+            <div class="tl-item" data-aos="fade-right" data-aos-delay="140">
+              <div class="absolute left-0 w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" aria-hidden="true"><path d="M1 6l11 6 11-6M1 12l11 6 11-6M1 18l11 6 11-6"/></svg>
+              </div>
+              <h4 class="font-heading font-semibold text-navy text-lg">Connectivité redondante</h4>
+              <p class="text-slate-500 font-body text-sm mt-1">Double connexion Internet et alimentation électrique secourue pour une disponibilité maximale.</p>
+            </div>
+
+            <div class="tl-item" data-aos="fade-right" data-aos-delay="200">
+              <div class="absolute left-0 w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h4 class="font-heading font-semibold text-navy text-lg">Sécurité multicouche</h4>
+              <p class="text-slate-500 font-body text-sm mt-1">Vidéosurveillance, authentification multifacteur et pare-feu applicatif de couche 7.</p>
+            </div>
+
+            <div class="tl-item" data-aos="fade-right" data-aos-delay="260">
+              <div class="absolute left-0 w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <h4 class="font-heading font-semibold text-navy text-lg">Avantages employés</h4>
+              <p class="text-slate-500 font-body text-sm mt-1">Contrats CDI, cantine, transport, couverture médicale — le bien-être de nos équipes est notre priorité.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right visual -->
+        <div class="grid grid-cols-2 gap-4" data-aos="fade-left" data-aos-delay="100">
+
+          <div class="col-span-2 bg-gradient-to-br from-navy to-primary rounded-3xl p-8 text-white">
+            <div class="text-6xl font-heading font-black mb-2">180</div>
+            <div class="text-blue-200 font-body font-medium mb-5">Postes de travail</div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-white/10 rounded-xl p-3 text-center"><div class="text-white font-heading font-semibold text-sm">Open Space</div></div>
+              <div class="bg-white/10 rounded-xl p-3 text-center"><div class="text-white font-heading font-semibold text-sm">Meeting</div></div>
+              <div class="bg-white/10 rounded-xl p-3 text-center"><div class="text-white font-heading font-semibold text-sm">Formation</div></div>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 rounded-3xl p-6 border border-blue-100">
+            <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center mb-3" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="font-heading font-bold text-navy text-xl">100%</div>
+            <div class="text-slate-500 font-body text-xs mt-1">Sécurité des données</div>
+          </div>
+
+          <div class="bg-orange-50 rounded-3xl p-6 border border-orange-100">
+            <div class="w-10 h-10 bg-accent rounded-xl flex items-center justify-center mb-3" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="font-heading font-bold text-navy text-xl">24/7</div>
+            <div class="text-slate-500 font-body text-xs mt-1">Disponibilité réseau</div>
+          </div>
+
+          <div class="col-span-2 bg-emerald-50 rounded-3xl p-6 border border-emerald-100">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-navy">Équipe dédiée</div>
+                <div class="text-slate-500 font-body text-xs mt-0.5">Managers de liaison permanents pour la continuité du service</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       OFFRE SPÉCIALE
+  ═══════════════════════════════════════════════ -->
+  <section class="offer-section py-24" aria-label="Offre spéciale">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="max-w-3xl mx-auto text-center">
+        <span class="inline-block px-4 py-1.5 bg-white/20 rounded-full text-white text-xs font-body font-bold mb-6 uppercase tracking-widest" data-aos="zoom-in">
+          Offre limitée
+        </span>
+        <h2 class="text-4xl md:text-5xl font-heading font-black text-white mb-4 leading-tight" data-aos="zoom-in" data-aos-delay="80">
+          Une semaine de production<br><span class="text-yellow-200">100% gratuite</span>
+        </h2>
+        <p class="text-orange-100 font-body text-xl mb-10" data-aos="zoom-in" data-aos-delay="160">
+          Pour toute nouvelle souscription — sans engagement, sans frais cachés.
+        </p>
+        <div data-aos="zoom-in" data-aos-delay="240">
+          <a href="#contact" class="inline-flex items-center gap-2 bg-white text-accent font-heading font-bold text-lg px-10 py-4 rounded-2xl hover:bg-orange-50 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+            Profiter de l'offre
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       EMPLOIS
+  ═══════════════════════════════════════════════ -->
+  <section id="emplois" class="py-24 bg-surface" aria-labelledby="emplois-title">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16">
+        <span class="stag" data-aos="fade-up">Nous recrutons</span>
+        <h2 id="emplois-title" class="text-4xl md:text-5xl font-heading font-bold text-navy mt-3 mb-4" data-aos="fade-up" data-aos-delay="80">
+          Rejoignez notre <span class="g-text">équipe</span>
+        </h2>
+        <p class="text-slate-500 max-w-2xl mx-auto font-body text-lg" data-aos="fade-up" data-aos-delay="140">
+          Nous cherchons des talents passionnés pour rejoindre notre équipe en pleine croissance à Antananarivo.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+
+        <!-- Job cards -->
+        <article class="job-card bg-white rounded-2xl p-6 border-2 border-slate-100 flex items-center gap-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold text-navy text-base">Spécialiste Recrutement</h3>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-body font-semibold">RH</span>
+              <span class="text-slate-400 text-xs font-body">Antananarivo</span>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </article>
+
+        <article class="job-card bg-white rounded-2xl p-6 border-2 border-slate-100 flex items-center gap-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="w-12 h-12 bg-orange-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold text-navy text-base">Sales Closer ×2</h3>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="px-2 py-0.5 bg-orange-100 text-orange-700 rounded-full text-xs font-body font-semibold">Commercial</span>
+              <span class="text-slate-400 text-xs font-body">Expérimenté</span>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </article>
+
+        <article class="job-card bg-white rounded-2xl p-6 border-2 border-slate-100 flex items-center gap-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold text-navy text-base">Lead Scraper ×2</h3>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-xs font-body font-semibold">Data</span>
+              <span class="text-slate-400 text-xs font-body">Expérimenté</span>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </article>
+
+        <article class="job-card bg-white rounded-2xl p-6 border-2 border-slate-100 flex items-center gap-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="w-12 h-12 bg-purple-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold text-navy text-base">Expert Cryptomonnaie</h3>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="px-2 py-0.5 bg-purple-100 text-purple-700 rounded-full text-xs font-body font-semibold">Finance</span>
+              <span class="text-slate-400 text-xs font-body">Antananarivo</span>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </article>
+
+        <article class="job-card bg-white rounded-2xl p-6 border-2 border-slate-100 flex items-center gap-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-12 h-12 bg-yellow-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold text-navy text-base">Opérateur Chat Allemand</h3>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded-full text-xs font-body font-semibold">Support</span>
+              <span class="text-slate-400 text-xs font-body">Bilingue requis</span>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </article>
+
+        <article class="job-card bg-white rounded-2xl p-6 border-2 border-slate-100 flex items-center gap-4" data-aos="fade-up" data-aos-delay="250">
+          <div class="w-12 h-12 bg-red-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold text-navy text-base">Télévendeurs</h3>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="px-2 py-0.5 bg-red-100 text-red-700 rounded-full text-xs font-body font-semibold">Vente</span>
+              <span class="text-slate-400 text-xs font-body">Antananarivo</span>
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </article>
+
+      </div>
+
+      <div class="text-center mt-10" data-aos="fade-up">
+        <a href="#contact" class="btn-blue">
+          Postuler maintenant
+          <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════════════ -->
+  <section id="contact" class="py-24 bg-white" aria-labelledby="contact-title">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16">
+        <span class="stag" data-aos="fade-up">Contact</span>
+        <h2 id="contact-title" class="text-4xl md:text-5xl font-heading font-bold text-navy mt-3 mb-4" data-aos="fade-up" data-aos-delay="80">
+          Parlons de votre <span class="g-text">projet</span>
+        </h2>
+        <p class="text-slate-500 max-w-2xl mx-auto font-body text-lg" data-aos="fade-up" data-aos-delay="140">
+          Notre équipe est disponible du lundi au vendredi de 8h à 16h pour répondre à toutes vos questions.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-14 items-start">
+
+        <!-- Info -->
+        <div data-aos="fade-right">
+          <div class="space-y-6 mb-10">
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-blue-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="font-heading font-semibold text-navy text-base mb-0.5">Email</div>
+                <a href="mailto:bonjour@madatek.mg" class="text-primary hover:text-primary-lt font-body transition-colors">bonjour@madatek.mg</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-orange-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="font-heading font-semibold text-navy text-base mb-0.5">Téléphone</div>
+                <div class="font-body text-slate-600">+261 34 118 0157</div>
+                <div class="font-body text-slate-600">+261 34 597 0744</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-green-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="font-heading font-semibold text-navy text-base mb-0.5">Adresse</div>
+                <address class="font-body text-slate-600 not-italic">VK 04 Fenomanana Mahazoarivo<br>Antananarivo 101, Madagascar</address>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-purple-100 rounded-xl flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="font-heading font-semibold text-navy text-base mb-0.5">Horaires</div>
+                <div class="font-body text-slate-600">Lundi – Vendredi : 8h00 – 16h00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div>
+            <div class="font-heading font-semibold text-navy text-xs uppercase tracking-widest mb-4">Suivez-nous</div>
+            <div class="flex gap-3">
+              <a href="#" class="w-11 h-11 bg-blue-600 rounded-xl flex items-center justify-center hover:bg-blue-700 transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2" aria-label="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="#" class="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:ring-offset-2" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+              <a href="#" class="w-11 h-11 bg-blue-700 rounded-xl flex items-center justify-center hover:bg-blue-800 transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div data-aos="fade-left" data-aos-delay="100">
+          <form id="contact-form" class="bg-surface rounded-3xl p-8 border border-slate-100" novalidate>
+            <div class="grid sm:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label for="first" class="f-label">Prénom</label>
+                <input type="text" id="first" name="first" placeholder="Jean" class="f-input" autocomplete="given-name">
+              </div>
+              <div>
+                <label for="last" class="f-label">Nom</label>
+                <input type="text" id="last" name="last" placeholder="Dupont" class="f-input" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="mb-5">
+              <label for="email" class="f-label">Email <span class="text-accent" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="jean@exemple.com" class="f-input" required autocomplete="email">
+            </div>
+            <div class="mb-5">
+              <label for="company" class="f-label">Entreprise</label>
+              <input type="text" id="company" name="company" placeholder="Votre entreprise" class="f-input" autocomplete="organization">
+            </div>
+            <div class="mb-5">
+              <label for="service" class="f-label">Service souhaité</label>
+              <select id="service" name="service" class="f-input">
+                <option value="">Sélectionnez un service...</option>
+                <option>Relation client &amp; Prospection</option>
+                <option>Back Office &amp; Data</option>
+                <option>Assistance &amp; Administration</option>
+                <option>Design &amp; Créatif</option>
+                <option>SEO &amp; Contenu</option>
+                <option>Externalisation RH</option>
+                <option>Génération de Leads</option>
+                <option>Traitement d'Images</option>
+              </select>
+            </div>
+            <div class="mb-6">
+              <label for="msg" class="f-label">Message</label>
+              <textarea id="msg" name="msg" rows="4" placeholder="Décrivez votre projet ou besoin..." class="f-input resize-none"></textarea>
+            </div>
+            <button type="submit" id="submit-btn" class="btn-primary w-full text-base !py-4">
+              Envoyer le message
+              <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer class="bg-navy py-16" aria-label="Pied de page">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <a href="#" class="flex items-center gap-2.5 mb-5" aria-label="MadaTEK accueil">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-accent-lt flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="text-white font-heading font-bold text-xl">Mada<span class="text-accent-lt">TEK</span></span>
+          </a>
+          <p class="text-slate-400 font-body text-sm leading-relaxed mb-6 max-w-sm">
+            Votre partenaire BPO 100% malagasy. Filiale du Groupe TRIO, nous combinons l'expertise de MADAJOB et SMILEBOX pour votre réussite.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-blue-600 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-400" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center transition-all duration-300 hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-pink-400" style="" onmouseover="this.style.background='linear-gradient(135deg,#8B5CF6,#EC4899)'" onmouseout="this.style.background=''" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-blue-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-400" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h3 class="font-heading font-semibold text-white text-xs uppercase tracking-widest mb-5">Services</h3>
+          <ul class="space-y-2">
+            <li><a href="#services" class="f-link text-sm">Relation client</a></li>
+            <li><a href="#services" class="f-link text-sm">Back Office</a></li>
+            <li><a href="#services" class="f-link text-sm">Design créatif</a></li>
+            <li><a href="#services" class="f-link text-sm">Externalisation RH</a></li>
+            <li><a href="#services" class="f-link text-sm">Génération de leads</a></li>
+            <li><a href="#services" class="f-link text-sm">SEO &amp; Contenu</a></li>
+          </ul>
+        </div>
+
+        <!-- Entreprise -->
+        <div>
+          <h3 class="font-heading font-semibold text-white text-xs uppercase tracking-widest mb-5">Entreprise</h3>
+          <ul class="space-y-2">
+            <li><a href="#pourquoi"    class="f-link text-sm">Pourquoi nous ?</a></li>
+            <li><a href="#infra"       class="f-link text-sm">Infrastructure</a></li>
+            <li><a href="#emplois"     class="f-link text-sm">Emplois</a></li>
+            <li><a href="#contact"     class="f-link text-sm">Contact</a></li>
+            <li><a href="mailto:bonjour@madatek.mg" class="f-link text-sm">bonjour@madatek.mg</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-slate-500 text-sm font-body">© 2024 MadaTEK. Tous droits réservés. Filiale du Groupe TRIO.</p>
+        <p class="text-slate-600 text-xs font-body">VK 04 Fenomanana Mahazoarivo, Antananarivo 101, Madagascar</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="btt" aria-label="Retour en haut de page">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- ═══════════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════════ -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <script>
+    /* ── AOS init ─────────────────────────────────── */
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
+
+    /* ── Progress bar ─────────────────────────────── */
+    const bar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+      bar.style.transform = `scaleX(${scrolled})`;
+    }, { passive: true });
+
+    /* ── Navbar ───────────────────────────────────── */
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    }, { passive: true });
+
+    /* ── Hamburger ────────────────────────────────── */
+    const hamBtn = document.getElementById('ham-btn');
+    const mobMenu = document.getElementById('mob-menu');
+    hamBtn.addEventListener('click', () => {
+      const isOpen = hamBtn.classList.toggle('open');
+      mobMenu.classList.toggle('open', isOpen);
+      hamBtn.setAttribute('aria-expanded', isOpen);
+      mobMenu.setAttribute('aria-hidden', !isOpen);
+    });
+    mobMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+      hamBtn.classList.remove('open');
+      mobMenu.classList.remove('open');
+      hamBtn.setAttribute('aria-expanded', 'false');
+      mobMenu.setAttribute('aria-hidden', 'true');
+    }));
+
+    /* ── Back to top ──────────────────────────────── */
+    const btt = document.getElementById('btt');
+    window.addEventListener('scroll', () => btt.classList.toggle('show', window.scrollY > 400), { passive: true });
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ── Counter animation ────────────────────────── */
+    function countUp(el, target, dur = 1400) {
+      let start = null;
+      const step = ts => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(ease * target);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+    }
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !e.target.dataset.done) {
+          e.target.dataset.done = '1';
+          countUp(e.target, +e.target.dataset.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.counter').forEach(el => cObs.observe(el));
+
+    /* ── Floating particles ───────────────────────── */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const pc = document.getElementById('particles');
+      function makeParticle() {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const s = Math.random() * 3.5 + 1;
+        Object.assign(p.style, {
+          width: s + 'px', height: s + 'px',
+          left: Math.random() * 100 + '%',
+          top: (Math.random() * 50 + 80) + '%',
+          animationDuration: (Math.random() * 10 + 8) + 's',
+          animationDelay: -(Math.random() * 10) + 's',
+        });
+        pc.appendChild(p);
+        setTimeout(() => p.remove(), 20000);
+      }
+      for (let i = 0; i < 28; i++) makeParticle();
+      setInterval(makeParticle, 2200);
+    }
+
+    /* ── GSAP ScrollTrigger ───────────────────────── */
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* Service cards stagger */
+      gsap.fromTo('.svc-card',
+        { y: 48, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: .65, stagger: .08, ease: 'power3.out',
+          scrollTrigger: { trigger: '#services', start: 'top 75%', toggleActions: 'play none none none' }
+        }
+      );
+
+      /* Timeline items */
+      gsap.fromTo('.tl-item',
+        { x: -28, opacity: 0 },
+        {
+          x: 0, opacity: 1, duration: .5, stagger: .14, ease: 'power2.out',
+          scrollTrigger: { trigger: '#infra', start: 'top 70%' }
+        }
+      );
+
+      /* Job cards slide */
+      gsap.fromTo('.job-card',
+        { x: -20, opacity: 0 },
+        {
+          x: 0, opacity: 1, duration: .45, stagger: .07, ease: 'power2.out',
+          scrollTrigger: { trigger: '#emplois', start: 'top 75%' }
+        }
+      );
+
+      /* Parallax orbs in hero */
+      gsap.to('.orb-1', {
+        y: -60, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+      gsap.to('.orb-2', {
+        y: 40, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.5 }
+      });
+    }
+
+    /* ── Contact form ─────────────────────────────── */
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      btn.textContent = 'Envoi en cours…';
+      btn.disabled = true;
+      btn.style.opacity = '.75';
+      setTimeout(() => {
+        btn.textContent = '✓ Message envoyé !';
+        btn.style.background = 'linear-gradient(135deg,#16A34A,#22C55E)';
+        btn.style.opacity = '1';
+        setTimeout(() => {
+          btn.innerHTML = 'Envoyer le message <svg class="ml-2 w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>';
+          btn.style.background = '';
+          btn.disabled = false;
+          e.target.reset();
+        }, 3000);
+      }, 1500);
+    });
+
+    /* ── Smooth scroll for anchor links ───────────── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target || a.getAttribute('href') === '#') return;
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
